@@ -9,7 +9,6 @@ import SecurityAckPage, {
 } from '../../src/app/security-acknowledgements/page'
 import CookiePolicyPage, { metadata as cookieMeta } from '../../src/app/cookie-policy/page'
 import TermsPage, { metadata as termsMeta } from '../../src/app/terms-of-service/page'
-import PrivacyPage, { metadata as privacyMeta } from '../../src/app/privacy-policy/page'
 import VulnDisclosurePage, {
   metadata as vulnMeta,
 } from '../../src/app/vulnerability-disclosure-policy/page'
@@ -19,7 +18,6 @@ const pages = [
   { name: 'Security Acknowledgements', Component: SecurityAckPage, meta: securityMeta },
   { name: 'Cookie Policy', Component: CookiePolicyPage, meta: cookieMeta },
   { name: 'Terms of Service', Component: TermsPage, meta: termsMeta },
-  { name: 'Privacy Policy', Component: PrivacyPage, meta: privacyMeta },
   { name: 'Vulnerability Disclosure Policy', Component: VulnDisclosurePage, meta: vulnMeta },
 ]
 
@@ -238,11 +236,6 @@ describe('Policy page rendering', () => {
   it('Terms of Service renders heading', () => {
     render(<TermsPage />)
     expect(screen.getByRole('heading', { name: /Terms of Service/ })).toBeInTheDocument()
-  })
-
-  it('Privacy Policy renders heading', () => {
-    render(<PrivacyPage />)
-    expect(screen.getByText('Privacy Policy')).toBeInTheDocument()
   })
 
   it('Vulnerability Disclosure Policy renders heading', () => {

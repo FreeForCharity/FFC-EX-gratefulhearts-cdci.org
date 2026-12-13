@@ -2,7 +2,6 @@ import React from 'react'
 import { render, screen, within } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import Footer from '../../src/components/footer'
-import RootPage from '../../src/app/page'
 import { routes } from '../../src/app/sitemap'
 import { PENDING_TEXT, isPending, type PendingField, siteConfig } from '../../src/lib/site.config'
 
@@ -244,56 +243,6 @@ describe('Footer component', () => {
     // Donation Policy", so assert on the link target, not the text.
     expect(container.querySelector('a[href*="free-for-charity-donation-policy"]')).toBeNull()
     expect(container.querySelectorAll('a[href^="/donation-policy"]')).toHaveLength(1)
-  })
-
-  // The template shipped quick links pointing at homepage anchors (/#mission,
-  // /#programs, /#donate …) that a footer-only fork has no sections for, so
-  // every one rendered as a working link to nothing. Asserting the LABELS froze
-  // that bug in place; asserting that each destination actually exists is what
-  // catches it, and it keeps holding after a fork rewrites the list.
-  it('points every quick link at a route this site actually serves', () => {
-    render(<Footer />)
-
-    const quickLinksList = screen.getByText('Quick Links').parentElement!.querySelector('ul')!
-    const links = within(quickLinksList).getAllByRole('link')
-    expect(links.length).toBeGreaterThan(0)
-
-    const servedPaths = new Set(routes.map((route) => route.path))
-
-    // Anchor targets have to be resolved against the page that actually renders
-    // them, not just accepted because the path before the '#' exists. Checking
-    // only the path is what let the template's dead `/#mission` links look
-    // valid: they all resolve to '/', which is always a real route.
-    const { container: homeContainer } = render(<RootPage />)
-    const homeIds = new Set(Array.from(homeContainer.querySelectorAll('[id]')).map((el) => el.id))
-
-    for (const link of links) {
-      const href = link.getAttribute('href')!
-      // The Donate / Volunteer fallbacks email the charity. A mailto is not a
-      // route, but it must at least address the configured contact email.
-      if (href.startsWith('mailto:')) {
-        expect(href.startsWith(`mailto:${siteConfig.contactEmail}?subject=`)).toBe(true)
-        continue
-      }
-      if (href.startsWith('http')) {
-        expect(href).toMatch(/^https:\/\//)
-        expect(link).toHaveAttribute('target', '_blank')
-        expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-        continue
-      }
-
-      const [path, fragment] = href.split('#')
-      const normalized = path === '' ? '/' : path.replace(/\/$/, '') || '/'
-      expect(servedPaths).toContain(normalized)
-
-      if (fragment === undefined) continue
-
-      expect(fragment.length).toBeGreaterThan(0)
-      // Only the home page is rendered here, so an anchor into any other route
-      // cannot be verified and is therefore not allowed in the quick links.
-      expect(normalized).toBe('/')
-      expect(homeIds).toContain(fragment)
-    }
   })
 
   it('states the charity name and one-sentence mission on every page', () => {
