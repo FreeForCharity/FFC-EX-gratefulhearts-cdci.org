@@ -211,7 +211,7 @@ export const siteConfig: SiteConfig = {
   keywords: ['Grateful Hearts Community Development Center'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [],
+  social: [{ label: '', href: '' }],
   ein: '',
   phone: { display: '', tel: '' },
   addresses: [],
@@ -225,17 +225,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'email',
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['email', 'phone', 'address', 'ein', 'guidestar', 'team', 'donationUrl', 'volunteerUrl'],
 }
 
 function configuredBasePath(): string {
