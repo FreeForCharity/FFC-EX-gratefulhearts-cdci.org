@@ -40,6 +40,13 @@ VIEWPORT_RE = re.compile(r'<meta name="viewport" content="[^"]*"\s*/?>')
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1.0" />'
 
 
+HREF_RE = re.compile(r'href="((?:\.\./)*(?:[a-z0-9-]+/)*)index\.html(#[^"]*)?"')
+
+
+def _clean_href(m: "re.Match[str]") -> str:
+    return HREF_RE.sub(lambda h: f'href="{h.group(1) or "./"}{h.group(2) or ""}"', m.group(0))
+
+
 def fix(path: pathlib.Path) -> bool:
     html = path.read_text(encoding="utf-8")
     orig = html
@@ -62,6 +69,9 @@ def fix(path: pathlib.Path) -> bool:
         r'<iframe title="Donate to Grateful Hearts (Donorbox form)"\1',
         html,
     )
+    # Round 10: on the custom domain, link to /donate/ rather than
+    # /donate/index.html, so visitors and search engines see one URL per page.
+    html = re.sub(r"<a\b[^>]*>", _clean_href, html)
     if html != orig:
         path.write_text(html, encoding="utf-8")
         return True
