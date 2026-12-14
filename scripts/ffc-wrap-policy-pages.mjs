@@ -207,6 +207,9 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     out,
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\b[^>]*>/gi,
   );
+  // Carry the policy page's own description over in place of the home page's.
+  const desc = /<meta\b[^>]*name=["']description["'][^>]*>/i.exec(String(policyHtml));
+  if (desc) out = out.replace(/<\/title>/i, () => `</title>${desc[0]}`);
   if (route) {
     out = out.replace(
       /<\/title>/i,
