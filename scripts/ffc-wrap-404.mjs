@@ -32,6 +32,15 @@ export function wrap404(outDir, basePath = '') {
   out = out.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi, '')
   out = out.replace(/<\/title>/i, '</title><meta name="robots" content="noindex">')
   writeFileSync(pagePath, out)
+  // Next also exports the template 404 at /404/ (404/index.html), which GitHub
+  // Pages serves with a 200.
+  // Same for the /_not-found/ copy Next writes beside it.
+  for (const dirPage of [
+    join(outDir, '404', 'index.html'),
+    join(outDir, '_not-found', 'index.html'),
+  ]) {
+    if (existsSync(dirPage)) writeFileSync(dirPage, out)
+  }
   return true
 }
 
