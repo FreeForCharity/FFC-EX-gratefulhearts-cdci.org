@@ -14,28 +14,30 @@
  *
  *   node scripts/ffc-wrap-404.mjs [outDir]       (default: out)
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { WRAP_MARKER, isNextBuilt, wrapPolicyPage } from './ffc-wrap-policy-pages.mjs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { WRAP_MARKER, isNextBuilt, wrapPolicyPage } from './ffc-wrap-policy-pages.mjs'
 
 export function wrap404(outDir, basePath = '') {
-  const shellPath = join(outDir, 'index.html');
-  const pagePath = join(outDir, '404.html');
-  if (!existsSync(shellPath) || !existsSync(pagePath)) return false;
-  const page = readFileSync(pagePath, 'utf8');
-  if (page.includes(`id="${WRAP_MARKER}"`) || !isNextBuilt(page)) return false;
-  let out = wrapPolicyPage(readFileSync(shellPath, 'utf8'), page, '', 0);
-  if (!out) return false;
-  const base = `${String(basePath).replace(/\/+$/, '')}/`;
-  out = out.replace(/<head([^>]*)>/i, (m) => `${m}<base href="${base}">`);
-  out = out.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi, '');
-  out = out.replace(/<\/title>/i, '</title><meta name="robots" content="noindex">');
-  writeFileSync(pagePath, out);
-  return true;
+  const shellPath = join(outDir, 'index.html')
+  const pagePath = join(outDir, '404.html')
+  if (!existsSync(shellPath) || !existsSync(pagePath)) return false
+  const page = readFileSync(pagePath, 'utf8')
+  if (page.includes(`id="${WRAP_MARKER}"`) || !isNextBuilt(page)) return false
+  let out = wrapPolicyPage(readFileSync(shellPath, 'utf8'), page, '', 0)
+  if (!out) return false
+  const base = `${String(basePath).replace(/\/+$/, '')}/`
+  out = out.replace(/<head([^>]*)>/i, (m) => `${m}<base href="${base}">`)
+  out = out.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/gi, '')
+  out = out.replace(/<\/title>/i, '</title><meta name="robots" content="noindex">')
+  writeFileSync(pagePath, out)
+  return true
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const ok = wrap404(resolve(process.argv[2] || 'out'), process.env.NEXT_PUBLIC_BASE_PATH || '');
-  console.log(`[ffc-wrap-404] ${ok ? '404 page wrapped' : 'nothing to wrap'} in the site's own design`);
+  const ok = wrap404(resolve(process.argv[2] || 'out'), process.env.NEXT_PUBLIC_BASE_PATH || '')
+  console.log(
+    `[ffc-wrap-404] ${ok ? '404 page wrapped' : 'nothing to wrap'} in the site's own design`
+  )
 }
