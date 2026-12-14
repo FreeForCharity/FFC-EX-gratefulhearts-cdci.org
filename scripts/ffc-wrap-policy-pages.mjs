@@ -40,6 +40,22 @@ export const POLICY_ROUTES = [
 export const WRAP_MARKER = 'ffc-policy-content';
 
 /**
+ * Class attributes are stripped from the policy body, and theme resets (Divi:
+ * ul{list-style:none;padding:0}, headings with no top margin) then leave lists
+ * without bullets and sections run together. Restore plain document typography
+ * inside the wrapper only; colours and fonts still come from the site's CSS.
+ */
+export const POLICY_TYPOGRAPHY =
+  `<style id="ffc-policy-typography">` +
+  `#${WRAP_MARKER} ul{list-style:disc;padding-left:1.5em;margin:0 0 1em}` +
+  `#${WRAP_MARKER} ol{list-style:decimal;padding-left:1.5em;margin:0 0 1em}` +
+  `#${WRAP_MARKER} li{margin:0 0 .35em}` +
+  `#${WRAP_MARKER} p{margin:0 0 1em;padding-bottom:0}` +
+  `#${WRAP_MARKER} h2{margin:1.6em 0 .5em}` +
+  `#${WRAP_MARKER} h3,#${WRAP_MARKER} h4{margin:1.3em 0 .4em}` +
+  `</style>`;
+
+/**
  * Find the element that opens at `start` (index of its `<`) and return the
  * index just past its matching close tag, counting nested tags of the same
  * name. -1 when unbalanced.
@@ -188,7 +204,7 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
   if (!body || !region) return null;
   const block =
     `<div id="${WRAP_MARKER}" style="max-width:860px;margin:40px auto;padding:0 20px;` +
-    `line-height:1.7">${body}</div>`;
+    `line-height:1.7">${POLICY_TYPOGRAPHY}${body}</div>`;
   // Lift only the shell's own URLs; the policy body's links are root-relative.
   let out =
     liftRelativeUrls(shell.slice(0, region[0]), depth) +
