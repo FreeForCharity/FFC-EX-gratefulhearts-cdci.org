@@ -205,7 +205,7 @@ export const siteConfig: SiteConfig = {
     'Grateful Hearts Community Development Center is a 501(c)(3) charity in Georgia that accepts real estate donations to provide housing for the homeless, seniors and veterans.',
   shortDescription:
     'Grateful Hearts Community Development Center is a 501(c)(3) charity in Georgia that accepts real estate donations to provide housing for the homeless, seniors and veterans.',
-  url: 'https://freeforcharity.github.io',
+  url: 'https://gratefulhearts-cdci.org',
   twitterHandle: '',
   contactEmail: 'tk.gratefulhearts@gmail.com',
   keywords: ['Grateful Hearts Community Development Center'],

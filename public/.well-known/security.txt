@@ -21,7 +21,7 @@
 Contact: mailto:tk.gratefulhearts@gmail.com
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://freeforcharity.github.io/FFC-IN-Footer_Only_Template/.well-known/security.txt
-Canonical: https://freeforcharity.github.io/FFC-IN-Footer_Only_Template/security.txt
-Policy: https://freeforcharity.github.io/FFC-IN-Footer_Only_Template/vulnerability-disclosure-policy
-Acknowledgments: https://freeforcharity.github.io/FFC-IN-Footer_Only_Template/security-acknowledgements
+Canonical: https://gratefulhearts-cdci.org/.well-known/security.txt
+Canonical: https://gratefulhearts-cdci.org/security.txt
+Policy: https://gratefulhearts-cdci.org/vulnerability-disclosure-policy
+Acknowledgments: https://gratefulhearts-cdci.org/security-acknowledgements
