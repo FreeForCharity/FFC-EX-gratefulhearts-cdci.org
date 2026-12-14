@@ -70,9 +70,9 @@ export default function TermsOfService() {
             Use of Services
           </h2>
 
-          <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
+          <h3 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
             Account Registration
-          </h2>
+          </h3>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             To access certain features of our Services, you may be required to register for an
             account. You agree to provide accurate, current, and complete information during the
@@ -81,9 +81,9 @@ export default function TermsOfService() {
             actions under your account.
           </p>
 
-          <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
+          <h3 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
             Prohibited Activities
-          </h2>
+          </h3>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             You agree not to use our Services for any unlawful purpose or in any way that could
             harm, disable, overburden, or impair the Services. Prohibited activities include, but
@@ -127,7 +127,7 @@ export default function TermsOfService() {
             Intellectual Property
           </h2>
 
-          <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">Ownership</h2>
+          <h3 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">Ownership</h3>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             All content, trademarks, logos, and other intellectual property included in our Services
             are the property of {siteConfig.name} or its licensors. You agree not to use, reproduce,
@@ -135,9 +135,9 @@ export default function TermsOfService() {
             express written consent.
           </p>
 
-          <h2 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
+          <h3 className="text-[26px] text-[#333] pb-[10px] leading-[26px] font-[500]">
             User Content
-          </h2>
+          </h3>
           <p className="text-[14px] text-[#666] pb-[10px] leading-[24px] font-[500]">
             By submitting content to our Services, you grant us a non-exclusive, worldwide,
             royalty-free, and transferable license to use, reproduce, distribute, prepare derivative
