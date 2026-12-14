@@ -68,7 +68,35 @@ export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): st
 // Priority schema: 1.0 for the front page, 0.5 for everything else. The capture
 // carries no signal that would distinguish a section landing page from a post,
 // so inventing a finer gradient here would be decoration, not information.
-export const routes: readonly SitemapEntry[] = discoverExportedPages()
+export const APP_DIR = join(process.cwd(), 'src', 'app')
+
+/**
+ * Next.js app routes that still exist beside the capture (the policy pages
+ * the footer links to). Each top-level src/app/<name>/page.tsx is a page;
+ * route groups, private folders and dynamic segments are skipped.
+ */
+export function discoverAppRoutes(dir: string = APP_DIR): string[] {
+  let entries: Dirent[]
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return []
+  }
+  return entries
+    .filter((e) => e.isDirectory() && /^[a-z0-9-]+$/.test(e.name))
+    .filter((e) => {
+      try {
+        return readdirSync(join(dir, e.name)).includes('page.tsx')
+      } catch {
+        return false
+      }
+    })
+    .map((e) => `/${e.name}`)
+}
+
+export const routes: readonly SitemapEntry[] = [
+  ...new Set([...discoverExportedPages(), ...discoverAppRoutes()]),
+]
   .sort()
   .map((path) => ({
     path,
