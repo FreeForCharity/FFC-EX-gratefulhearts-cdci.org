@@ -195,26 +195,32 @@ export type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: 'Grateful Hearts Community Development Center',
-  tagline: 'Just another WordPress site',
+  tagline: 'Rebuilding lives through safe, affordable housing',
   mission:
-    'Just another WordPress site. The website of Grateful Hearts Community Development Center at ghcd.onlineimpacts.org.',
+    'Grateful Hearts Community Development Center is a 501(c)(3) charity in Georgia that accepts real estate donations to provide housing for the homeless, seniors and veterans.',
   // Empty = the footer's Donate / Volunteer links email contactEmail instead.
   donationUrl: '',
   volunteerUrl: '',
   description:
-    'Just another WordPress site. The website of Grateful Hearts Community Development Center at ghcd.onlineimpacts.org.',
+    'Grateful Hearts Community Development Center is a 501(c)(3) charity in Georgia that accepts real estate donations to provide housing for the homeless, seniors and veterans.',
   shortDescription:
-    'Just another WordPress site. The website of Grateful Hearts Community Development Center at ghcd.onlineimpacts.org.',
+    'Grateful Hearts Community Development Center is a 501(c)(3) charity in Georgia that accepts real estate donations to provide housing for the homeless, seniors and veterans.',
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
-  contactEmail: '',
+  contactEmail: 'tk.gratefulhearts@gmail.com',
   keywords: ['Grateful Hearts Community Development Center'],
-  themeColor: '#ffffff',
+  themeColor: '#8300e9',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [],
-  ein: '',
-  phone: { display: '', tel: '' },
-  addresses: [],
+  social: [{ label: 'Facebook', href: 'https://www.facebook.com/greatfulhearts.cdci' }],
+  ein: '86-3299901',
+  phone: { display: '770-299-9647', tel: '+17702999647' },
+  addresses: [
+    {
+      label: 'Location',
+      lines: ['Powder Springs, GA'],
+      mapUrl: 'https://www.google.com/maps/search/?api=1&query=Powder+Springs%2C+GA',
+    },
+  ],
   taxStatusLabel: '',
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
@@ -225,17 +231,7 @@ export const siteConfig: SiteConfig = {
   // parentOrg is intentionally unset: this template is for standalone
   // charities by default. Set it only for a genuine "a project of"
   // fiscal-sponsorship relationship.
-  pending: [
-    'email',
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  pending: ['guidestar'],
 }
 
 function configuredBasePath(): string {

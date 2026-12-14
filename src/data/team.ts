@@ -18,4 +18,4 @@ export type TeamMember = {
   linkedinUrl?: string
 }
 
-export const team: TeamMember[] = []
+export const team: TeamMember[] = [{ name: 'Takeshia Lewis', role: 'Founder' }]
