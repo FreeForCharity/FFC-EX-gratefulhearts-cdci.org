@@ -14,15 +14,32 @@
 // covers rather more: every captured page, not eight template ones.
 import fs from 'fs'
 import path from 'path'
-import sitemap, { routes, discoverExportedPages, PUBLIC_DIR } from '../../src/app/sitemap'
+import sitemap, {
+  routes,
+  discoverExportedPages,
+  discoverAppRoutes,
+  PUBLIC_DIR,
+} from '../../src/app/sitemap'
 import { siteConfig } from '../../src/lib/site.config'
 
 describe('sitemap.ts', () => {
   it('lists every exported page exactly once', () => {
-    const discovered = discoverExportedPages().sort()
+    const discovered = [...new Set([...discoverExportedPages(), ...discoverAppRoutes()])].sort()
     const sitemapPaths = routes.map((r) => r.path).sort()
 
     expect(sitemapPaths).toEqual(discovered)
+  })
+
+  it('includes the policy pages the footer links to', () => {
+    const paths = routes.map((r) => r.path)
+    for (const p of [
+      '/privacy-policy',
+      '/cookie-policy',
+      '/terms-of-service',
+      '/donation-policy',
+    ]) {
+      expect(paths).toContain(p)
+    }
   })
 
   it('contains no duplicate path entries', () => {
@@ -74,6 +91,6 @@ describe('sitemap.ts', () => {
 
     if (onDisk === 0) return // a repo with no capture yet has nothing to check
     const topLevel = routes.filter((r) => r.path !== '/' && r.path.lastIndexOf('/') === 0).length
-    expect(topLevel).toBe(onDisk)
+    expect(topLevel).toBe(onDisk + discoverAppRoutes().length)
   })
 })
